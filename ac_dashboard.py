@@ -16,6 +16,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from ac_client import AC_API_KEY, ac_get
+import popup_hotleads
 
 load_dotenv()
 
@@ -1442,6 +1443,9 @@ def send_slack(data: dict, site_url: str):
                 "type": "section",
                 "text": {"type": "mrkdwn", "text": texto}
             })
+
+        # Popup do site, lido do Hotleads: vai só no Slack, nunca na página pública
+        blocks.extend(popup_hotleads.blocos_slack())
 
         blocks.append({"type": "divider"})
         blocks.append({
